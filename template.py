@@ -148,6 +148,7 @@ def chat_with_system_prompt(
             {"role": "user", "content": user_prompt},
         ]
     """
+    # pyrefly: ignore [missing-import]
     from openai import OpenAI
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     
@@ -193,6 +194,7 @@ def count_tokens(text: str, model: str = OPENAI_MODEL) -> int:
         max(1, len(text) // 4)   (trung bình 1 token ≈ 4 ký tự)
     """
     try:
+        # pyrefly: ignore [missing-import]
         import tiktoken
         enc = tiktoken.encoding_for_model(model)
         return len(enc.encode(text))
@@ -266,6 +268,8 @@ def streaming_chatbot() -> None:
         - Sau mỗi lượt, thêm phản hồi assistant vào history.
         - Cắt history còn 3 lượt cuối (6 message): history = history[-6:]
     """
+
+    # pyrefly: ignore [missing-import]
     from openai import OpenAI
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     history = []
@@ -390,6 +394,7 @@ def run_assistant(
     if get_input is None:
         get_input = input
         
+    # pyrefly: ignore [missing-import]
     from openai import OpenAI
     client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
     
